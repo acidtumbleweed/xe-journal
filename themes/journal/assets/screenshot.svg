@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260">
+  <rect width="400" height="260" fill="#f6f2ea"/>
+  <rect x="0" y="0" width="104" height="260" fill="#f6f2ea" stroke="#e2dccf"/>
+  <text x="14" y="30" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#26221c">Journal</text>
+  <rect x="14" y="44" width="76" height="16" rx="4" fill="#2f5d8a"/>
+  <rect x="14" y="76" width="44" height="5" rx="2" fill="#a59d8d"/>
+  <rect x="14" y="88" width="64" height="6" rx="2" fill="#26221c" opacity=".7"/>
+  <rect x="14" y="100" width="54" height="6" rx="2" fill="#26221c" opacity=".7"/>
+  <rect x="14" y="112" width="60" height="6" rx="2" fill="#26221c" opacity=".7"/>
+  <text x="128" y="34" font-family="sans-serif" font-size="8" fill="#2f5d8a" letter-spacing="1.5">TODAY</text>
+  <text x="128" y="54" font-family="Georgia, serif" font-size="17" font-weight="700" fill="#26221c">Sunday, December 7</text>
+  <g>
+    <rect x="128" y="70" width="252" height="80" rx="7" fill="#fffdf8" stroke="#e2dccf"/>
+    <rect x="140" y="84" width="40" height="6" rx="2" fill="#2f5d8a"/>
+    <rect x="196" y="82" width="120" height="9" rx="2" fill="#26221c"/>
+    <rect x="196" y="100" width="168" height="5" rx="2" fill="#8d8576"/>
+    <rect x="196" y="110" width="150" height="5" rx="2" fill="#8d8576"/>
+    <rect x="196" y="128" width="40" height="7" rx="3" fill="#dfe6ee"/>
+  </g>
+  <g>
+    <rect x="128" y="162" width="252" height="80" rx="7" fill="#fffdf8" stroke="#e2dccf"/>
+    <rect x="140" y="176" width="40" height="6" rx="2" fill="#2f5d8a"/>
+    <rect x="196" y="174" width="100" height="9" rx="2" fill="#26221c"/>
+    <rect x="196" y="192" width="168" height="5" rx="2" fill="#8d8576"/>
+    <rect x="196" y="202" width="130" height="5" rx="2" fill="#8d8576"/>
+  </g>
+</svg>

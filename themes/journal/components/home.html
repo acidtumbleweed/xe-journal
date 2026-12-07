@@ -1,0 +1,23 @@
+<theme-layout title="{site[tagline]}" description="{site[tagline]}">
+    <if cond="{pagination[current]}" eq="1">
+        <header class="today">
+            <p class="today-label"><if cond="{theme[greeting]}">{theme[greeting]}<else />Today</if></p>
+            <h1 class="today-date">{today}</h1>
+        </header>
+    </if>
+
+    <div class="entries">
+        <foreach collection="{articles}" as="article">
+            <theme-entry-card article="{article}" />
+        <else />
+            <div class="empty">
+                <p class="empty-title">An empty notebook.</p>
+                <if cond="{account[writeUrl]}">
+                    <p><a class="button" href="{account[writeUrl]}" data-window="new-entry" data-window-size="1100x820">Write the first entry</a></p>
+                </if>
+            </div>
+        </foreach>
+    </div>
+
+    <theme-pagination info="{pagination}" />
+</theme-layout>

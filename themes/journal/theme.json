@@ -1,0 +1,41 @@
+{
+    "name": "Journal",
+    "version": "0.1.0",
+    "author": "xe-journal",
+    "homepage": "https://github.com/acidtumbleweed/xe-journal",
+    "description": "A private journal: entries by date on quiet paper, notebooks down the side, every entry ready to open or edit in a window of its own.",
+    "screenshot": "assets/screenshot.svg",
+
+    "regions": {
+        "sidebar": { "label": "Side column", "help": "Under the journal's name on the left: notebooks, recent entries, a note to yourself." },
+        "footer": { "label": "Bottom of the side column", "help": "Small print at the foot of the side column." }
+    },
+
+    "layout": {
+        "sidebar": [
+            { "type": "categories", "title": "Notebooks", "counts": true },
+            { "type": "recent", "title": "Lately", "count": 6, "dates": true }
+        ],
+        "footer": [
+            { "type": "text", "body": "<p>Kept on this computer only.</p>" }
+        ]
+    },
+
+    "settings": [
+        { "group": "Colours", "key": "accent", "label": "Ink", "type": "color", "default": "#2f5d8a", "help": "Links, buttons and the date stamps." },
+        { "group": "Colours", "key": "background", "label": "Paper", "type": "color", "default": "#f6f2ea" },
+        { "group": "Colours", "key": "surface", "label": "Pages", "type": "color", "default": "#fffdf8" },
+        { "group": "Colours", "key": "text", "label": "Text", "type": "color", "default": "#26221c" },
+        { "group": "Colours", "key": "scheme", "label": "Dark mode", "type": "select", "options": { "auto": "Follow the computer", "light": "Always light", "dark": "Always dark" }, "help": "Dark mode uses its own dark paper with your ink." },
+
+        { "group": "Type", "key": "heading_font", "label": "Headings", "type": "font", "default": "old-style" },
+        { "group": "Type", "key": "body_font", "label": "Text", "type": "font", "default": "transitional" },
+        { "group": "Type", "key": "font_size", "label": "Text size", "type": "number", "min": 15, "max": 24, "step": 1, "unit": "px", "default": 18 },
+
+        { "group": "Pages", "key": "width", "label": "Page width", "type": "number", "min": 560, "max": 1100, "step": 20, "unit": "px", "default": 720 },
+        { "group": "Pages", "key": "lined", "label": "Lined paper under entries", "type": "toggle", "default": true },
+        { "group": "Pages", "key": "show_reading_time", "label": "Show how long an entry takes to read", "type": "toggle", "default": false },
+        { "group": "Pages", "key": "show_neighbours", "label": "Links to the entry before and after", "type": "toggle", "default": true },
+        { "group": "Pages", "key": "greeting", "label": "Front page greeting", "type": "text", "placeholder": "Today", "help": "Shown above today's date." }
+    ]
+}

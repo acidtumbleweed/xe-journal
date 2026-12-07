@@ -1,0 +1,15 @@
+<article class="entry-card" class:has-cover="{article[cover]}">
+    <time class="stamp" datetime="{article[datetime]}">{article[date]}</time>
+    <div class="entry-card-body">
+        <h2 class="entry-card-title"><a href="{article[url]}">{article[title]}</a></h2>
+        <if cond="{article[cover]}">
+            <a class="entry-card-cover" href="{article[url]}"><img src="{article[cover][thumb]}" srcset="{article[cover][srcset]}" sizes="(max-width: 700px) 100vw, 320px" alt="{article[cover][alt]}" loading="lazy"></a>
+        </if>
+        <p class="entry-card-excerpt">{article[excerpt]}</p>
+        <p class="entry-tools">
+            <if cond="{article[category]}"><a class="notebook-tag" href="{article[category][url]}">{article[category][name]}</a></if>
+            <a href="{article[url]}" data-window="read-article-{article[id]}" title="Read it in a window of its own">⧉ Open in a window</a>
+            <if cond="{account[canEdit]}"><a href="{article[editUrl]}" data-window="edit-article-{article[id]}" data-window-size="1100x820">✎ Edit</a></if>
+        </p>
+    </div>
+</article>

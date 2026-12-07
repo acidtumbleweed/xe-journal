@@ -1,0 +1,40 @@
+{
+    "format": "xepress-content",
+    "version": 1,
+    "title": "A new journal",
+    "summary": "xe-journal's start: three notebooks (Days, Ideas, Lists) and a first entry that shows you around.",
+    "site": {
+        "title": "Journal",
+        "tagline": "Kept on this computer",
+        "per_page": 12,
+        "visibility": "admin",
+        "comments": "off"
+    },
+    "theme": {
+        "active": "journal",
+        "layout": {
+            "sidebar": [
+                { "type": "categories", "title": "Notebooks", "counts": true, "empty": true },
+                { "type": "recent", "title": "Lately", "count": 6, "dates": true }
+            ],
+            "footer": [
+                { "type": "text", "body": "<p>Kept on this computer only.</p>" }
+            ]
+        }
+    },
+    "categories": [
+        { "slug": "days", "name": "Days", "description": "What happened, how it felt: the everyday notebook.", "sort": "newest", "position": 0 },
+        { "slug": "ideas", "name": "Ideas", "description": "Things worth thinking about later.", "sort": "newest", "position": 1 },
+        { "slug": "lists", "name": "Lists", "description": "Books to read, places to go, things to buy.", "sort": "title", "position": 2 }
+    ],
+    "menu": [],
+    "articles": [
+        {
+            "slug": "welcome",
+            "title": "Welcome to your journal",
+            "category": "days",
+            "file": "welcome.md",
+            "excerpt": "How the journal works: entries, notebooks, windows of their own, and keeping it private."
+        }
+    ]
+}

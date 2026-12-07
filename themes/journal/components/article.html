@@ -1,0 +1,21 @@
+<theme-layout title="{article[title]}" description="{article[excerpt]}">
+    <article class="entry">
+        <header class="entry-header">
+            <p class="entry-path"><a href="{base}/">Journal</a><if cond="{article[category]}"> / <a href="{article[category][url]}">{article[category][name]}</a></if></p>
+            <time class="entry-date" datetime="{article[datetime]}">{article[date]}</time>
+            <h1 class="entry-title">{article[title]}</h1>
+            <p class="entry-tools">
+                <if cond="{account[canEdit]}"><a href="{article[editUrl]}" data-window="edit-article-{article[id]}" data-window-size="1100x820">✎ Edit in a window</a></if>
+                <a href="{article[url]}" data-window="read-article-{article[id]}" title="Keep this entry open beside another">⧉ Open in its own window</a>
+                <if cond="{theme[show_reading_time]}"><span class="muted">{article[minutes]} min read</span></if>
+            </p>
+        </header>
+        <if cond="{article[cover]}">
+            <figure class="entry-cover"><img src="{article[cover][url]}" srcset="{article[cover][srcset]}" sizes="{article[cover][sizes]}" alt="{article[cover][alt]}"></figure>
+        </if>
+        <div class="prose">{article[body]}</div>
+    </article>
+    {comments}
+
+    <if cond="{theme[show_neighbours]}"><if cond="{hasNeighbours}"><theme-neighbours newer="{newer?}" older="{older?}" /></if></if>
+</theme-layout>

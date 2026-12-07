@@ -1,0 +1,49 @@
+{
+    "id": "com.acidtumbleweed.xejournal",
+    "name": "xe-journal",
+    "version": "0.1.0",
+    "description": "A private journal on your computer: write entries, file them in notebooks, and open several at once in windows of their own.",
+    "docroot": "public",
+    "entry": "public/index.php",
+    "php": {
+        "version": ">=8.2",
+        "extensions": ["pdo_sqlite", "mbstring", "json", "zip", "gd"],
+        "ini": { "memory_limit": "512M", "upload_max_filesize": "64M", "post_max_size": "64M" },
+        "workers": 4
+    },
+    "window": {
+        "width": 1180,
+        "height": 820,
+        "minWidth": 640,
+        "minHeight": 480,
+        "icon": "icon.png",
+        "background": "#f6f2ea"
+    },
+    "env": {
+        "XEPRESS_STORAGE": "{data}/storage",
+        "XEPRESS_UPLOADS": "{data}/uploads",
+        "XEPRESS_BUILD": "{data}/build",
+        "XEPRESS_SOURCE": "{hash}",
+        "XEPRESS_REWRITE": "1",
+        "XEPRESS_UPDATES": "0",
+        "XEPRESS_DESKTOP": "1",
+        "XEPRESS_DESKTOP_THEME": "journal",
+        "XEPRESS_DESKTOP_CONTENT": "journal"
+    },
+    "mounts": { "/uploads": "{data}/uploads" },
+    "folders": ["{data}/storage", "{data}/build", "{data}/uploads"],
+    "build": {
+        "mode": "bundled",
+        "protect": "pack",
+        "exclude": ["tests/", "docs/", "marketplace/", "storage/", "public/uploads/", "build/", "sub/", "deploy.json", "/*.md",
+            "phpunit.xml*", ".github/", ".git/", "plugins/ads/", "content/xepress-guide/", "content/phpxe-guide/"]
+    },
+    "dev": {
+        "watch": ["src", "views", "themes", "public/assets"],
+        "run": []
+    },
+    "install": {
+        "command": "xe-journal",
+        "categories": ["Office"]
+    }
+}

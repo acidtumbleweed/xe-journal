@@ -1,0 +1,25 @@
+<theme-layout title="{content[title]}" description="{content[description]}">
+    <article class="entry page-content">
+        <header class="entry-header">
+            <if cond="{content[isCategory]}">
+                <p class="entry-path"><a href="{base}/">Journal</a><if cond="{content[parentName]}"> / <a href="{content[parentUrl]}">{content[parentName]}</a></if></p>
+                <p class="today-label">Notebook</p>
+            </if>
+            <h1 class="entry-title">{content[title]}</h1>
+            <if cond="{content[description]}"><p class="page-lead muted">{content[description]}</p></if>
+            <if cond="{account[canEdit]}"><if cond="{content[isCategory]}"><else /><p class="entry-tools"><a href="{content[editUrl]}" data-window="edit-page" data-window-size="1100x820">✎ Edit in a window</a></p></if></if>
+        </header>
+        <if cond="{content[hasBody]}"><div class="prose">{content[body]}</div></if>
+    </article>
+
+    <if cond="{content[feed]}">
+        <div class="entries page-feed">
+            <foreach collection="{articles}" as="article">
+                <theme-entry-card article="{article}" />
+            <else />
+                <div class="empty"><p class="empty-title">Nothing in here yet.</p></div>
+            </foreach>
+        </div>
+        <theme-pagination info="{pagination}" />
+    </if>
+</theme-layout>

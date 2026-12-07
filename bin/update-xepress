@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Moves xe-journal to xepress's newest release (or the tag/commit given): writes it to xepress.ref and prepares app/
+# with it. Then test (php tests/run.php), commit xepress.ref and release xe-journal as usual. People's journals
+# carry over: their data lives in the app's data folder, and xepress upgrades its database on the first start.
+#
+#   bin/update-xepress [v0.4.0 | <commit>]
+set -euo pipefail
+here=$(cd "$(dirname "$0")/.." && pwd)
+repo=${XEPRESS_REPO:-https://github.com/acidtumbleweed/xepress}
+old=$(tr -d '[:space:]' < "$here/xepress.ref")
+new=${1:-}
+if [ -z "$new" ]; then
+    new=$(git ls-remote --tags --refs "$repo" 'v*' | sed 's#.*refs/tags/##' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
+    [ -n "$new" ] || { echo "No xepress release found at $repo." >&2; exit 1; }
+fi
+if [ "$new" = "$old" ]; then
+    echo "Already on xepress $new."
+    exit 0
+fi
+printf '%s\n' "$new" > "$here/xepress.ref"
+"$here/bin/prepare.sh"
+echo "xepress $old -> $new. Next: php tests/run.php, then commit xepress.ref."

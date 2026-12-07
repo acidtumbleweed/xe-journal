@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" data-scheme="{theme[scheme]}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{title?} · {site[title]}</title>
+    <meta name="description" content="{description?}">
+    <link rel="stylesheet" href="{theme[assets]}/theme.css">
+    {theme[style]}
+    <children slot="head" />
+</head>
+<body class="page-{page}" class:is-lined="{theme[lined]}">
+    <div class="shell">
+        <aside class="side">
+            <a class="brand" href="{base}/">{site[title]}</a>
+            <if cond="{site[tagline]}"><p class="tagline">{site[tagline]}</p></if>
+            <if cond="{account[writeUrl]}">
+                <a class="new-entry" href="{account[writeUrl]}" data-window="new-entry" data-window-size="1100x820">＋ New entry</a>
+            </if>
+            <nav class="side-blocks" aria-label="Notebooks"><region blocks="{layout[sidebar]}" /></nav>
+            <div class="side-foot">
+                <region blocks="{layout[footer]}" />
+                <if cond="{account[adminUrl]}"><p><a href="{account[adminUrl]}">Manage the journal</a></p></if>
+            </div>
+        </aside>
+        <main class="main">
+            <children />
+        </main>
+    </div>
+</body>
+</html>
