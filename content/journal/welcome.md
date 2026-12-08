@@ -31,4 +31,8 @@ starts, and **Lock** closes it until it's typed again. Keep the passphrase safe:
 **Manage the journal → Tools → Import & export** saves everything (entries, notebooks, pictures) in one file you can
 keep somewhere safe or bring into a new journal.
 
+With **xe-agent** running, the same page can keep that copy in your **drive vault**: an encrypted vault on a USB drive
+or memory card. **Save a copy to the drive** asks for the vault's password in xe-agent's own window (the journal never
+sees it), and **Bring a copy back…** reads it on this computer or another, showing what it would add before it does.
+
 This entry is yours to keep, change or delete.
